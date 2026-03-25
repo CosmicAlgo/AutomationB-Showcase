@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EtsyBot — Automated Digital Products Pipeline</title>
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141418;
+            --border: #23232a;
+            --text: #e4e4e7;
+            --text-muted: #8b8b96;
+            --accent: #f97316;
+            --accent-dim: #f973161a;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+        }
+        .stat { text-align: center; }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Tech Stack */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .section-sub {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .tech-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            transition: border-color 0.2s;
+        }
+        .tech-chip:hover { border-color: var(--accent); }
+        .tech-chip .icon { font-size: 24px; display: block; margin-bottom: 8px; }
+
+        /* Pipeline */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .pipeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            padding: 20px 0;
+        }
+        .pipeline-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 56px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .step-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+            background: var(--surface);
+        }
+        .step-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .step-content p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .step-tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .tag-ai { background: #a855f71a; color: var(--purple); }
+        .tag-api { background: #3b82f61a; color: var(--blue); }
+        .tag-auto { background: #22c55e1a; color: var(--green); }
+
+        /* Features */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+        .feature-card:hover { border-color: var(--accent); }
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Architecture */
+        .arch-diagram {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+            color: var(--text-muted);
+        }
+        .arch-diagram .highlight { color: var(--accent); font-weight: 600; }
+        .arch-diagram .dim { color: #52525b; }
+        .arch-diagram .green { color: var(--green); }
+        .arch-diagram .blue { color: var(--blue); }
+        .arch-diagram .purple { color: var(--purple); }
+
+        /* Footer */
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section class="hero">
+        <span class="hero-badge">AUTOMATION PROJECT</span>
+        <h1>EtsyBot</h1>
+        <p>End-to-end automated pipeline that researches trending niches, generates printable art with AI, writes SEO-optimised listings, and publishes to Etsy — fully autonomous.</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Pipeline Modules</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">AI Integrations</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Manual Steps</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Tech Stack</h2>
+        <p class="section-sub">Built with production-grade tools and APIs</p>
+        <div class="tech-grid">
+            <div class="tech-chip"><span class="icon">🐍</span>Python 3.12</div>
+            <div class="tech-chip"><span class="icon">🤖</span>Gemini 2.0</div>
+            <div class="tech-chip"><span class="icon">🎨</span>Leonardo.ai</div>
+            <div class="tech-chip"><span class="icon">🤗</span>HuggingFace</div>
+            <div class="tech-chip"><span class="icon">🛒</span>Etsy API v3</div>
+            <div class="tech-chip"><span class="icon">🐘</span>PostgreSQL</div>
+            <div class="tech-chip"><span class="icon">⚡</span>Supabase</div>
+            <div class="tech-chip"><span class="icon">🐳</span>Docker</div>
+            <div class="tech-chip"><span class="icon">🔐</span>OAuth2 PKCE</div>
+            <div class="tech-chip"><span class="icon">⏰</span>APScheduler</div>
+            <div class="tech-chip"><span class="icon">🔄</span>Tenacity</div>
+            <div class="tech-chip"><span class="icon">🚂</span>Railway</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Pipeline Architecture</h2>
+        <p class="section-sub">Five autonomous stages, scheduled and orchestrated</p>
+        <div class="arch-diagram">
+<span class="dim">┌─────────────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>  <span class="highlight">SCHEDULER</span> (APScheduler / Cron)                                <span class="dim">│</span>
+<span class="dim">│</span>                                                                 <span class="dim">│</span>
+<span class="dim">│</span>  <span class="purple">Mon 08:00</span> ─→ <span class="highlight">Research</span> ─→ Google Trends + Gemini Niche Discovery <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">│</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">▼</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>  <span class="purple">Tue 09:00</span> ─→ <span class="highlight">Assets</span>  ─→ Leonardo/HF Image Gen + 3 Mockups     <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">│</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">▼</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>  <span class="purple">Every 6h</span>  ─→ <span class="highlight">SEO</span>     ─→ Gemini 2.0 Flash Copywriting          <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">│</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">▼</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>  <span class="purple">Wed 10:00</span> ─→ <span class="highlight">Upload</span>  ─→ Etsy v3 API (Draft → Files → Active)   <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">│</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>       <span class="dim">▼</span>                                                          <span class="dim">│</span>
+<span class="dim">│</span>  <span class="purple">Sun 20:00</span> ─→ <span class="highlight">Analytics</span> ─→ Stats + Score Refresh + Feedback     <span class="dim">│</span>
+<span class="dim">│</span>                                                                 <span class="dim">│</span>
+<span class="dim">│</span>  <span class="green">Database:</span> Supabase (PostgreSQL)  <span class="blue">Logs:</span> Rotating File (5MB×3)  <span class="dim">│</span>
+<span class="dim">└─────────────────────────────────────────────────────────────────┘</span>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Automated Pipeline</h2>
+        <p class="section-sub">From trend discovery to live Etsy listing — zero manual intervention</p>
+        <div class="pipeline">
+            <div class="pipeline-step">
+                <div class="step-dot">🔍</div>
+                <div class="step-content">
+                    <h3>Research</h3>
+                    <p>Discovers trending niches via Google Trends scoring and AI-powered keyword expansion using Gemini. Ranks opportunities by demand vs competition.</p>
+                    <span class="step-tag tag-ai">AI-POWERED</span>
+                </div>
+            </div>
+            <div class="pipeline-step">
+                <div class="step-dot">🎨</div>
+                <div class="step-content">
+                    <h3>Asset Generation</h3>
+                    <p>Generates print-ready art via Leonardo.ai with HuggingFace FLUX fallback. Creates 3 mockup variations (cream, dark, multi-size) per product for Etsy's gallery.</p>
+                    <span class="step-tag tag-ai">AI-POWERED</span>
+                </div>
+            </div>
+            <div class="pipeline-step">
+                <div class="step-dot">✍️</div>
+                <div class="step-content">
+                    <h3>SEO Copywriting</h3>
+                    <p>Gemini 2.0 Flash generates keyword-rich titles, 13 long-tail tags, and buyer-focused descriptions with print sizes, file formats, and care instructions.</p>
+                    <span class="step-tag tag-ai">AI-POWERED</span>
+                </div>
+            </div>
+            <div class="pipeline-step">
+                <div class="step-dot">🚀</div>
+                <div class="step-content">
+                    <h3>Upload to Etsy</h3>
+                    <p>Creates draft listing via Etsy v3 API → uploads digital files + thumbnail + mockups → attaches shipping profile → activates listing. Automatic retry with exponential backoff.</p>
+                    <span class="step-tag tag-api">API INTEGRATION</span>
+                </div>
+            </div>
+            <div class="pipeline-step">
+                <div class="step-dot">📊</div>
+                <div class="step-content">
+                    <h3>Analytics & Feedback</h3>
+                    <p>Pulls views, favourites, sales, and revenue per listing. Recalculates niche scores so future research prioritises what actually sells.</p>
+                    <span class="step-tag tag-auto">AUTOMATED FEEDBACK LOOP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Key Features</h2>
+        <p class="section-sub">Built for reliability and scale</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🔐 OAuth2 PKCE Auth</h3>
+                <p>Full browser-based PKCE flow with local callback server. Tokens auto-refresh and persist to environment.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🧠 AI Niche Discovery</h3>
+                <p>Gemini suggests 5 new trending keywords each cycle, expanding beyond seed niches automatically.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🖼️ Multi-Mockup Generation</h3>
+                <p>3 styled variations per product (cream, dark, multi-size) fill Etsy's image slots for higher conversion.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔄 Retry & Backoff</h3>
+                <p>Tenacity decorators with exponential backoff on all API calls. Handles rate limits gracefully.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📋 Draft → Active Flow</h3>
+                <p>Listings created as drafts, files and images uploaded, then explicitly activated — matching Etsy's recommended workflow.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📈 Self-Improving</h3>
+                <p>Analytics feedback loop recalculates niche scores based on real sales data, prioritising profitable niches.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Built by <a href="https://github.com/CosmicAlgo" target="_blank">CosmicAlgo</a> — Python, AI, and automation.</p>
+    </footer>
+</div>
+
+</body>
+</html>
